@@ -8,6 +8,7 @@ import CarteArticle from "../components/CarteArticle";
 import Panier, { type LignePanier } from "../components/Panier";
 import type { DonneesFacture } from "../components/FactureDocument";
 import Link from "next/link";
+import { telechargerFacture as creerFacturePdf } from "../../lib/facture";
 type Article = {
   id: number;
   nom: string;
@@ -251,19 +252,7 @@ export default function PageVentes() {
     if (!derniereVente) return;
     setGeneration(true);
     try {
-      const { pdf } = await import("@react-pdf/renderer");
-      const { default: FactureDocument } =
-        await import("../components/FactureDocument");
-      const blob = await pdf(
-        <FactureDocument donnees={derniereVente} />,
-      ).toBlob();
-
-      const url = URL.createObjectURL(blob);
-      const lien = document.createElement("a");
-      lien.href = url;
-      lien.download = `facture-${String(derniereVente.numero).padStart(4, "0")}.pdf`;
-      lien.click();
-      URL.revokeObjectURL(url);
+      await creerFacturePdf(derniereVente);
     } catch {
       setErreurBase("Impossible de générer la facture.");
     } finally {

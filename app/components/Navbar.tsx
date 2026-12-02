@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  Settings,
   ShoppingCart,
   Store,
   Users,
@@ -24,6 +25,7 @@ const liens = [
   { href: "/clients", label: "Clients", icone: Users },
   { href: "/caisse", label: "Caisse", icone: Wallet },
   { href: "/rapports", label: "Rapports", icone: FileText },
+  { href: "/parametres", label: "Paramètres", icone: Settings },
 ];
 
 export default function Navbar() {
